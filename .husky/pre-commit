@@ -1,0 +1,36 @@
+#!/bin/sh
+
+# Pre-commit hook to validate environment variables
+echo "🔍 Checking environment variables..."
+
+# Check server environment
+if [ ! -f "server/.env" ] && [ ! -f "server/.env.local" ]; then
+  echo "❌ Error: server/.env file not found"
+  echo "Please copy server/.env.example to server/.env and fill in your values"
+  echo "   cp server/.env.example server/.env"
+  exit 1
+fi
+
+# Validate required environment variables for server
+if [ -f "server/.env" ]; then
+  if ! grep -q "WEATHER_API_KEY" server/.env; then
+    echo "❌ Error: WEATHER_API_KEY not set in server/.env"
+    exit 1
+  fi
+fi
+
+if [ -f "server/.env.local" ]; then
+  if ! grep -q "WEATHER_API_KEY" server/.env.local; then
+    echo "❌ Error: WEATHER_API_KEY not set in server/.env.local"
+    exit 1
+  fi
+fi
+
+# Check client environment
+if [ ! -f "client/.env" ] && [ ! -f "client/.env.local" ]; then
+  echo "⚠️  Warning: client/.env file not found (optional)"
+  echo "   cp client/.env.example client/.env"
+fi
+
+echo "✅ Environment validation passed"
+exit 0

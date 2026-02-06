@@ -1,0 +1,17 @@
+#!/bin/sh
+
+# Check if .env files exist before committing
+echo "🔐 Verifying sensitive files are not committed..."
+
+if git diff --cached --name-only | grep -E "\.env(\.|$)"; then
+  echo "❌ Error: You are trying to commit .env files"
+  echo "These files contain sensitive information and should not be committed."
+  echo "Please:"
+  echo "  1. Remove them: git rm --cached .env"
+  echo "  2. Ensure they are in .gitignore"
+  echo "  3. Stage only the .example versions"
+  exit 1
+fi
+
+echo "✅ Sensitive files check passed"
+exit 0
